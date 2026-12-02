@@ -1,0 +1,14 @@
+{
+  "name": "analyze_scam_en",
+  "language": "en",
+  "label": "English",
+  "text": "[BANK] KYC expires today. Your account will be blocked in 2 hours. Update KYC at https://kyc-check.invalid and share your OTP with [FAKE_AGENT].",
+  "sender": "9000000000",
+  "expected": "SCAM",
+  "source": "tests/conftest.py:KYC_TEXT",
+  "verdict": "SCAM",
+  "risk_score": 85,
+  "explanation": "This message tries to rush you into updating KYC under the threat of blocking your account. It asks you to visit an unsafe link and share your OTP, which is a strong sign of a scam. Legitimate banks never ask for sensitive information in this way.",
+  "prompt_version": "detector_v4",
+  "guard_version": "guard_v2"
+}

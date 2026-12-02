@@ -1,0 +1,20 @@
+flowchart TB
+subgraph P["Evidence preparation"]
+ direction LR
+ A["Text /<br/>Screenshot"] --> B["Vision<br/>extraction"]
+ B --> C["Guard<br/>pre-scan"]
+ A -. "Text bypass" .-> C
+ C --> D["Trust signals<br/>sender / domain"]
+ D --> E["RAG<br/>ChromaDB<br/>scam + legit"]
+end
+subgraph Q["Decision and explanation"]
+ direction LR
+ F["LLM detector<br/>v3 / v4"] --> G["Guard<br/>post-check"]
+ G --> H["JSON verdict<br/>+ explanation"]
+ H --> I["English<br/>Hindi<br/>Kannada"]
+ I --> J["Streamlit<br/>UI"]
+end
+P --> Q
+classDef default fill:#F1F7F8,stroke:#0F8F88,stroke-width:2px,color:#12243A,font-size:30px;
+style P fill:#FFFFFF,stroke:#D9E5E8,stroke-width:1px
+style Q fill:#FFFFFF,stroke:#D9E5E8,stroke-width:1px

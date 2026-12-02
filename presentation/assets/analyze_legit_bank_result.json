@@ -1,0 +1,14 @@
+{
+  "name": "analyze_legit_bank",
+  "language": "en",
+  "label": "English",
+  "text": "Sent Rs.246.00 from Kotak Bank A/c X0000 to [FICTIONAL_RECIPIENT] on 07-11-26. UPI Ref 000000000000. Not done by you? Tap https://kotak.bank.in/KBANKT/Fraud",
+  "sender": "JX-KOTAKB-S",
+  "expected": "LIKELY SAFE",
+  "source": "data/devset/regression_cases.jsonl:legit_kotak_debit",
+  "verdict": "LIKELY SAFE",
+  "risk_score": 15,
+  "explanation": "This notification informs you about a completed transaction and suggests a link to check for reports of unauthorized activity. The use of a legitimate bank link adds credibility. However, always verify independently using your bank's official app if the transaction seems unfamiliar.",
+  "prompt_version": "detector_v4",
+  "guard_version": "guard_v2"
+}

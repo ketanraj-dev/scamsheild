@@ -1,0 +1,21 @@
+{
+  "theme": "base",
+  "themeVariables": {
+    "fontFamily": "Arial",
+    "fontSize": "30px",
+    "primaryColor": "#F1F7F8",
+    "primaryTextColor": "#12243A",
+    "primaryBorderColor": "#0F8F88",
+    "lineColor": "#6B7785",
+    "clusterBkg": "#FFFFFF",
+    "clusterBorder": "#FFFFFF"
+  },
+  "flowchart": {
+    "htmlLabels": true,
+    "curve": "linear",
+    "nodeSpacing": 30,
+    "rankSpacing": 50,
+    "padding": 18,
+    "wrappingWidth": 400
+  }
+}

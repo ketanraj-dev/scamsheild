@@ -1,0 +1,150 @@
+{
+"verdict":"SCAM"
+"risk_score":85
+"category":"fake_kyc"
+"red_flags":[
+0:{
+"quote":"KYC expires today"
+"reason":"The message creates a short deadline to create urgency."
+}
+1:{
+"quote":"Update KYC at https://kyc-check.invalid"
+"reason":"The link is unfamiliar and not from a legitimate bank domain."
+}
+2:{
+"quote":"share your OTP with [FAKE_AGENT]"
+"reason":"This demands sharing sensitive information, which indicates fraud."
+}
+]
+"explanation":"This message tries to rush you into updating KYC under the threat of blocking your account. It asks you to visit an unsafe link and share your OTP, which is a strong sign of a scam. Legitimate banks never ask for sensitive information in this way."
+"next_steps":[
+0:"Do not click on the link provided."
+1:"Do not share your OTP or any personal information."
+2:"Check your bank's official app or visit the bank branch directly for legitimate information."
+]
+"language":"en"
+"matched_patterns":[
+0:{
+"id":"pattern-001"
+"title":"Fake KYC pattern #1 — imminent account block"
+"category":"fake_kyc"
+"kind":"scam"
+"similarity":0.8621870279312134
+"description":"A message uses a KYC deadline to rush someone into an unfamiliar page that collects secrets."
+"typical_phrases":[
+0:"KYC expires today"
+1:"account will be blocked"
+2:"KYC अधूरा"
+3:"KYC ಇಂದು ಮುಗಿಯುತ್ತದೆ"
+]
+"red_flags":[
+0:"Short deadline"
+1:"Unfamiliar KYC link"
+2:"PIN or OTP disclosure request"
+]
+"what_to_do":[
+0:"Open the bank app yourself or visit the branch."
+1:"Do not disclose a PIN or OTP."
+]
+"source":"ScamShield student-authored synthetic awareness corpus v1"
+"advisory_refs":[
+0:"rbi_awareness"
+1:"sbi_security"
+]
+}
+1:{
+"id":"legit-pattern-009"
+"title":"Legitimate bank pattern #6 — routine KYC review notice"
+"category":"other"
+"kind":"legitimate"
+"similarity":0.654333233833313
+"description":"A routine KYC review notice gives a reasonable date and asks the customer to visit a branch or open the existing official app themselves. It warns against sharing credentials. Mentioning KYC alone is not a fake-KYC scam."
+"typical_phrases":[
+0:"KYC review next month"
+1:"visit your branch"
+2:"open the official app yourself"
+3:"do not share OTP"
+]
+"red_flags":[
+0:"An unfamiliar KYC form, threat of immediate blocking or remote-access request is a different risky pattern."
+]
+"what_to_do":[
+0:"Check the review through your bank's independently opened app or branch."
+]
+"source":"ScamShield student-authored legitimate awareness patterns v1"
+"advisory_refs":[
+0:"rbi_awareness"
+1:"rbi_bank_domains"
+]
+}
+2:{
+"id":"pattern-002"
+"title":"Fake KYC pattern #2 — remote verification"
+"category":"fake_kyc"
+"kind":"scam"
+"similarity":0.46364498138427734
+"description":"A supposed bank helper asks to see a screen or receive a password while pretending to update account records."
+"typical_phrases":[
+0:"KYC pending"
+1:"screen share"
+2:"स्क्रीन शेयर"
+3:"OTP ಕಳುಹಿಸಿ"
+]
+"red_flags":[
+0:"Remote access during banking"
+1:"Password requested in reply"
+]
+"what_to_do":[
+0:"End the remote session."
+1:"Verify the request through an independently obtained bank number."
+]
+"source":"ScamShield student-authored synthetic awareness corpus v1"
+"advisory_refs":[
+0:"sbi_security"
+]
+}
+]
+"provider":"openai"
+"model":"gpt-4o-mini"
+"prompt_version":"detector_v4"
+"disclaimer":"ScamShield is an awareness tool, not a guarantee. When in doubt, contact your bank through its official number or call 1930."
+"extracted_text":NULL
+"input_type":"text"
+"naive_mode":false
+"injection_detected":false
+"injection_quotes":[]
+"consistency_checked":true
+"guard_model":"gpt-5-nano"
+"sender":"9000000000"
+"app_labels":[]
+"sender_info":{
+"kind":"mobile"
+"prefix":NULL
+"name":NULL
+"suffix":NULL
+}
+"signals":[
+0:{
+"code":"mobile_sender"
+"direction":"scam"
+"weight":12
+"reason":"Sender is mobile-number-shaped, not a DLT header. A concern for bulk bank alerts; ordinary personal messages may be legitimate."
+"evidence":"9000000000"
+}
+]
+"url_facts":[
+0:{
+"url":"https://kyc-check.invalid"
+"host":"kyc-check.invalid"
+"ascii_host":"kyc-check.invalid"
+"scheme":"https"
+"bank_namespace":false
+"issues":[]
+}
+]
+"decision_model":"gpt-4o-mini"
+"evidence_adjustments":[]
+"guard_version":"guard_v2"
+"guard_overrides":[]
+"quote_repairs":[]
+}

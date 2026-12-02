@@ -1,0 +1,27 @@
+{
+  "rbi_bank_domains": {
+    "title": "RBI — Migration to .bank.in domain, 22 April 2025",
+    "url": "https://www.rbi.org.in/Scripts/NotificationUser.aspx?Id=12837&Mode=0",
+    "scope": "Restricted bank namespace; syntax is not a live DNS or sender authentication check."
+  },
+  "trai_headers": {
+    "title": "TRAI — Commercial Communications Customer Preference amendment, February 2025",
+    "url": "https://trai.gov.in/sites/default/files/2025-02/Regulation_12022025.pdf",
+    "scope": "DLT header category suffixes and format; no individual registration claim."
+  },
+  "rbi_awareness": {
+    "title": "RBI — Consumer education and protection; awareness booklets",
+    "url": "https://www.rbi.org.in/scripts/PublicationsView.aspx?Id=23794",
+    "scope": "General financial-fraud awareness themes; not verbatim pattern documents."
+  },
+  "mha_digital_arrest": {
+    "title": "MHA / PIB — Cases of Digital Arrest Scams, 27 November 2024",
+    "url": "https://www.pib.gov.in/Pressreleaseshare.aspx?PRID=2077948&lang=2&reg=48",
+    "scope": "Authority impersonation, courier pretexts, blackmail and official reporting."
+  },
+  "sbi_security": {
+    "title": "SBI — Cyber Security",
+    "url": "https://sbi.bank.in/en/web/personal-banking/cyber-security",
+    "scope": "OTP/CVV confidentiality, remote-access and digital-banking awareness."
+  }
+}

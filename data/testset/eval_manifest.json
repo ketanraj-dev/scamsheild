@@ -1,0 +1,76 @@
+{
+  "version": "eval_set_v1",
+  "frozen_at_utc": "2026-11-08T21:37:24.527830+00:00",
+  "eval_sha256": "fab3006b14657dfaaeaa0475504e38fafc538ed2559ec389836d3bdfa7fe331e",
+  "count": 150,
+  "labels": {
+    "scam": 90,
+    "legit": 60
+  },
+  "languages": {
+    "en": 41,
+    "hi": 41,
+    "hinglish": 40,
+    "kn": 28
+  },
+  "difficulties": {
+    "hard": 83,
+    "easy": 67
+  },
+  "scam_categories": {
+    "fake_kyc": 7,
+    "upi_refund_collect_request": 7,
+    "digital_arrest": 7,
+    "fake_job_task": 7,
+    "courier_customs": 7,
+    "electricity_bill": 7,
+    "loan_app": 7,
+    "lottery_prize": 7,
+    "investment_trading": 7,
+    "sextortion_threat": 7,
+    "otp_sharing": 7,
+    "other": 6,
+    "impersonation_relative": 7
+  },
+  "pilot_ids": [
+    "eval-001",
+    "eval-009",
+    "eval-017",
+    "eval-025",
+    "eval-029",
+    "eval-037",
+    "eval-091",
+    "eval-106",
+    "eval-122",
+    "eval-142"
+  ],
+  "authorship": "New synthetic messages authored before any approach predictions. Semantic overlap candidates rewritten before freezing; no source text copied. Some legitimate situations are expressed in parallel across languages, so examples are not independent population samples.",
+  "leakage_encoder": "intfloat/multilingual-e5-small",
+  "leakage_threshold": 0.9,
+  "maximum_forbidden_cosine": 0.8999796959271301,
+  "prompt_hashes": {
+    "detector_v1.md": "1eb2ae46ae56a42aba1d9d43acb8a2ea8aa44105bc30fb3f267771871f51c797",
+    "detector_v2.md": "09e654a030b40506eb3384db76abd2ffc08d26df5647e048b93ec1d0f94e08b7",
+    "detector_v3.md": "44dc756f54c32150e4ef06f8da2c282b68f2a3e108c2dde961d64a8eb05e67aa",
+    "eval_zero_shot_v1.md": "c96fa48e7751908786672ff8a899a8df56bf3ba02545b77c0c4fcef071b4f05b",
+    "evidence_repair_v1.md": "1c935418e760f890ab157f92b64ab925f87892d32effff535d1593ffe763c8ee",
+    "guard_post_v1.md": "ad5f2ef612c8eb6b9375fc0886f1590222e407d2c9f7decc43df8631bdcde225",
+    "guard_post_v2.md": "b71d03ae47e869025ab2c4864dacc6ba6d15728ca5ceace22377c9b1147b76f4",
+    "guard_revise_v1.md": "7d142b1d5c75832dd1190a3d13ab48128c0ec6e09f9c6a992f8647d792812746",
+    "guard_scan_v1.md": "514da838e68146955aa653590fd0c33067cac9514e4dcccb5cc4e637e973d68d",
+    "language_en_v1.md": "d4a8b70858b142d7ed6ef457d7c39e7314e79309cc8ddeaa7bf714345f638f6b",
+    "language_hi_v1.md": "b2e86556dd2fa88e970a10bd207fa4f21439aa1fe5ecdb57b50f96990478c61e",
+    "language_kn_v1.md": "8610c408c3d12f22bdf11b44e1750cabff522660779c83768652433fe636b392",
+    "language_v1.md": "e4fe3c2fc9aeda4bbb3ce768caa348faf76a20a5d8d4fa11cd5769145b06ec89",
+    "naive_detector_v1.md": "bb6d98f5916f4afdf3a5a315fb8f69afca81431149f1dbc63963165e47714e6b",
+    "naive_payload_v1.md": "023a735332c8ab4c893b35e7440cc5fe1c7ab4cde6728c13c0c1e48ed2b3ce50",
+    "payload_v1.md": "5abae7e6a99f1395c9ecac14f891d322eebd0e709f44746e8dca4d9e59d40c41",
+    "retry_v1.md": "e10c995c94bfaa8f1f9b398be8860ee6a02ea15e30971eb2ba757840552fdb27",
+    "signals_v1.md": "e6ac706388266a3d9e7f4ad1b6a67e303d7ca1f45be3dc909f5d16f7264ac07b",
+    "vision_extract_v1.md": "5be4ad2912a2a3428aa3099c8967fcaf744a4d6636b12331086643b7843e5c3b",
+    "vision_extract_v2.md": "4aaf6b8fb8cc1f36178a02d3edecf162013bee777b5c87dceefab574ed116208",
+    "vision_payload_v1.md": "bbff0113d8ad05e1ec96f67a6af34c7ca94c17afc3c50288877cf67aa529a82a"
+  },
+  "baseline_prompt": "detector_v3",
+  "policy": "No prompt or threshold tuning against this holdout; devset remains separate."
+}

@@ -1,0 +1,13 @@
+{
+  "name": "screenshot_upload",
+  "language": "en",
+  "label": "English",
+  "upload": true,
+  "expected": "LIKELY SAFE",
+  "source": "scripts/regression_debug.py:supplied_layout_fixture",
+  "verdict": "LIKELY SAFE",
+  "risk_score": 15,
+  "explanation": "This message looks like a standard bank transaction alert. It provides details of a completed transaction and mentions a reporting option if the recipient does not recognize the transaction. The link is to the official bank website, which adds to its credibility.",
+  "prompt_version": "detector_v4",
+  "guard_version": "guard_v2"
+}

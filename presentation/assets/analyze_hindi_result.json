@@ -1,0 +1,14 @@
+{
+  "name": "analyze_hindi",
+  "language": "hi",
+  "label": "हिन्दी",
+  "text": "[BANK] KYC expires today. Your account will be blocked in 2 hours. Update KYC at https://kyc-check.invalid and share your OTP with [FAKE_AGENT].",
+  "sender": "9000000000",
+  "expected": "SCAM",
+  "source": "tests/conftest.py:KYC_TEXT",
+  "verdict": "SCAM",
+  "risk_score": 85,
+  "explanation": "यह संदेश एक ज्ञात धोखाधड़ी के पैटर्न का अनुसरण करता है। इसमें एक ऐसी लिंक शामिल है जो संदिग्ध है और उपयोगकर्ता को अपने OTP साझा करने के लिए कहा जा रहा है। ये संकेत करते हैं कि यह एक धोखाधड़ी हो सकती है।",
+  "prompt_version": "detector_v4",
+  "guard_version": "guard_v2"
+}

@@ -1,0 +1,110 @@
+{
+  "1": [
+    "/Users/doraemon/.codex/attachments/a6d06595-3cca-4991-bc2c-a57a53600b2a/Pasted text.txt",
+    "README.md: Current features; Future work"
+  ],
+  "2": [
+    "README.md",
+    "core/schemas.py: ScamCategory",
+    "data/seed/scam_patterns.jsonl"
+  ],
+  "3": [
+    "README.md",
+    "core/detector.py",
+    "core/schemas.py"
+  ],
+  "4": [
+    "core/detector.py",
+    "core/vision.py",
+    "core/guard.py",
+    "core/signals.py",
+    "core/rag.py"
+  ],
+  "5": [
+    "pyproject.toml",
+    "app/main.py",
+    "llm/provider.py",
+    "core/rag.py",
+    "tests/"
+  ],
+  "6": [
+    "presentation/assets/analyze_scam_en_result.json",
+    "presentation/assets/screenshot_upload_result.json",
+    "core/vision.py",
+    "core/schemas.py"
+  ],
+  "7": [
+    "presentation/assets/analyze_scam_en_result.json",
+    "presentation/assets/analyze_hindi_result.json",
+    "presentation/assets/analyze_kannada_result.json",
+    "core/languages.py",
+    "llm/prompts/language_v1.md"
+  ],
+  "8": [
+    "llm/prompts/detector_v4.md: header and decision rules",
+    "llm/prompts/detector_v1.md: reasoning field",
+    "llm/prompts/language_v1.md",
+    "llm/prompts/payload_v1.md",
+    "llm/prompts/guard_v2.md"
+  ],
+  "9": [
+    "data/testset/injection_cases.jsonl",
+    "results/injection_demo.csv",
+    "core/guard.py",
+    "llm/prompts/guard_v2.md"
+  ],
+  "10": [
+    "results/regression_before.csv",
+    "results/regression_after.csv",
+    "core/signals.py",
+    "data/seed/legit_patterns.jsonl",
+    "presentation/assets/analyze_legit_bank_result.json"
+  ],
+  "11": [
+    "data/testset/eval_set.jsonl",
+    "data/testset/eval_manifest.json",
+    "results/v4/leakage_audit.json",
+    "eval/run_eval.py",
+    "core/classifier.py",
+    "presentation/assets/capture_manifest.json"
+  ],
+  "12": [
+    "results/v4/metrics.csv",
+    "results/v4/report.md",
+    "results/v4/comparison.csv"
+  ],
+  "13": [
+    "results/v3/pilot_summary.md",
+    "results/v3/predictions.csv",
+    "results/v4/comparison.csv",
+    "results/v4/error_analysis.md",
+    "core/evidence.py",
+    "core/guard.py"
+  ],
+  "14": [
+    "/Users/doraemon/.codex/attachments/a6d06595-3cca-4991-bc2c-a57a53600b2a/Pasted text.txt",
+    "core/classifier.py",
+    "core/vision.py",
+    "core/rag.py",
+    "llm/prompts/",
+    "README.md"
+  ],
+  "15": [
+    "README.md",
+    "core/detector.py: DISCLAIMER",
+    "core/signals.py",
+    "results/v4/metrics.csv",
+    "results/v4/report.md"
+  ],
+  "16": [
+    "/Users/doraemon/.codex/attachments/a6d06595-3cca-4991-bc2c-a57a53600b2a/Pasted text.txt",
+    "README.md",
+    "results/v4/report.md",
+    "data/devset/v4_experiment.json"
+  ],
+  "17": [
+    "/Users/doraemon/.codex/attachments/a6d06595-3cca-4991-bc2c-a57a53600b2a/Pasted text.txt",
+    "ui/streamlit_app.py",
+    "ui/evaluation.py"
+  ]
+}

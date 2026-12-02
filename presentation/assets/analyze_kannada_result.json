@@ -1,0 +1,14 @@
+{
+  "name": "analyze_kannada",
+  "language": "kn",
+  "label": "ಕನ್ನಡ",
+  "text": "[BANK] KYC expires today. Your account will be blocked in 2 hours. Update KYC at https://kyc-check.invalid and share your OTP with [FAKE_AGENT].",
+  "sender": "9000000000",
+  "expected": "SCAM",
+  "source": "tests/conftest.py:KYC_TEXT",
+  "verdict": "SCAM",
+  "risk_score": 85,
+  "explanation": "ಈ ಸಂದೇಶವು ಸ್ಪಷ್ಟವಾಗಿ ಮಂತ್ರಣಾ ಯಂತ್ರ, ಇತರಗಳು, ಖಾತೆ ಬ್ಲಾಕ್ ಮಾಡುವುದು ಮತ್ತು ಅಜ್ಞಾತ ಲಿಂಕ್ ಒಡ್ಡುತ್ತದೆ. ನೀವು ಯಾವುದೇ ರೀತಿಯಲ್ಲಿ OTP ಹಂಚುವ ಯೋಜನೆಗಳನ್ನು ತಪ್ಪಿಸಿಕೊಳ್ಳಬೇಕು.",
+  "prompt_version": "detector_v4",
+  "guard_version": "guard_v2"
+}

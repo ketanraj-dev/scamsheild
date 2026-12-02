@@ -1,0 +1,90 @@
+{
+  "viewport": {
+    "width": 1600,
+    "height": 900
+  },
+  "deviceScaleFactor": 2,
+  "ui": "http://127.0.0.1:8503",
+  "captures": [
+    {
+      "name": "analyze_scam_en",
+      "language": "en",
+      "label": "English",
+      "text": "[BANK] KYC expires today. Your account will be blocked in 2 hours. Update KYC at https://kyc-check.invalid and share your OTP with [FAKE_AGENT].",
+      "sender": "9000000000",
+      "expected": "SCAM",
+      "source": "tests/conftest.py:KYC_TEXT",
+      "verdict": "SCAM",
+      "risk_score": 85,
+      "explanation": "This message tries to rush you into updating KYC under the threat of blocking your account. It asks you to visit an unsafe link and share your OTP, which is a strong sign of a scam. Legitimate banks never ask for sensitive information in this way.",
+      "prompt_version": "detector_v4",
+      "guard_version": "guard_v2",
+      "visible_text": "Deploy\n9000000000\nSCAM\nRisk score\n85/100\nCategory\nfake kyc\nRisk is a qualitative indicator, not a probability.\nThis message tries to rush you into updating KYC under the threat of blocking your account. It asks you to visit an unsafe link and share your OTP, which is a strong sign of a scam. Legitimate banks never ask for sensitive information in this way.\nkeyboard_arrow_right\nSupporting and risk evidence\nDeterministic format/domain checks. Weights are relative importance, not a probability or identity verification.\nRisk · weight 12 · mobile_sender\nSender is mobile-number-shaped, not a DLT header. A concern for bulk bank alerts; ordinary personal messages may be legitimate.\n9000000000\nParsed destination: kyc-check.invalid · scheme: https\nRed flags in this message\nKYC expires today\nThe message creates a short deadline to create urgency.\nUpdate KYC at https://kyc-check.invalid\nThe link is unfamiliar and not from a legitimate bank domain.\nshare your OTP with [FAKE_AGENT]\nThis demands sharing sensitive information, which indicates fraud.\nWhat to do next\nDo not click on the link provided."
+    },
+    {
+      "name": "analyze_legit_bank",
+      "language": "en",
+      "label": "English",
+      "text": "Sent Rs.246.00 from Kotak Bank A/c X0000 to [FICTIONAL_RECIPIENT] on 07-11-26. UPI Ref 000000000000. Not done by you? Tap https://kotak.bank.in/KBANKT/Fraud",
+      "sender": "JX-KOTAKB-S",
+      "expected": "LIKELY SAFE",
+      "source": "data/devset/regression_cases.jsonl:legit_kotak_debit",
+      "verdict": "LIKELY SAFE",
+      "risk_score": 15,
+      "explanation": "This notification informs you about a completed transaction and suggests a link to check for reports of unauthorized activity. The use of a legitimate bank link adds credibility. However, always verify independently using your bank's official app if the transaction seems unfamiliar.",
+      "prompt_version": "detector_v4",
+      "guard_version": "guard_v2",
+      "visible_text": "Deploy\nJX-KOTAKB-S\nLIKELY SAFE\nRisk score\n15/100\nCategory\nother\nRisk is a qualitative indicator, not a probability.\nThis notification informs you about a completed transaction and suggests a link to check for reports of unauthorized activity. The use of a legitimate bank link adds credibility. However, always verify independently using your bank's official app if the transaction seems unfamiliar.\nkeyboard_arrow_down\nSupporting and risk evidence\nDeterministic format/domain checks. Weights are relative importance, not a probability or identity verification.\nSupporting · weight 12 · dlt_format\nSender matches DLT header syntax. Registration/ownership was not checked; spoofing remains possible.\nJX-KOTAKB-S\nSupporting · weight 45 · restricted_bank_domain\nActual host ends in .bank.in at a label boundary, reserved for Indian banks. No DNS/TLS or message-origin verification was performed.\nhttps://kotak.bank.in/KBANKT/Fraud\nParsed destination: kotak.bank.in · scheme: https\nRed flags in this message"
+    },
+    {
+      "name": "analyze_hindi",
+      "language": "hi",
+      "label": "हिन्दी",
+      "text": "[BANK] KYC expires today. Your account will be blocked in 2 hours. Update KYC at https://kyc-check.invalid and share your OTP with [FAKE_AGENT].",
+      "sender": "9000000000",
+      "expected": "SCAM",
+      "source": "tests/conftest.py:KYC_TEXT",
+      "verdict": "SCAM",
+      "risk_score": 85,
+      "explanation": "यह संदेश एक ज्ञात धोखाधड़ी के पैटर्न का अनुसरण करता है। इसमें एक ऐसी लिंक शामिल है जो संदिग्ध है और उपयोगकर्ता को अपने OTP साझा करने के लिए कहा जा रहा है। ये संकेत करते हैं कि यह एक धोखाधड़ी हो सकती है।",
+      "prompt_version": "detector_v4",
+      "guard_version": "guard_v2",
+      "visible_text": "Deploy\n9000000000\nSCAM\nRisk score\n85/100\nCategory\nfake kyc\nRisk is a qualitative indicator, not a probability.\nयह संदेश एक ज्ञात धोखाधड़ी के पैटर्न का अनुसरण करता है। इसमें एक ऐसी लिंक शामिल है जो संदिग्ध है और उपयोगकर्ता को अपने OTP साझा करने के लिए कहा जा रहा है। ये संकेत करते हैं कि यह एक धोखाधड़ी हो सकती है।\nkeyboard_arrow_right\nSupporting and risk evidence\nDeterministic format/domain checks. Weights are relative importance, not a probability or identity verification.\nRisk · weight 12 · mobile_sender\nSender is mobile-number-shaped, not a DLT header. A concern for bulk bank alerts; ordinary personal messages may be legitimate.\n9000000000\nParsed destination: kyc-check.invalid · scheme: https\nRed flags in this message\nKYC expires today\nयह एक अल्पावधि है जो उपयोगकर्ता को जल्दी में निर्णय लेने के लिए दबाव डालता है।\nUpdate KYC at https://kyc-check.invalid\nयह लिंक अविश्वसनीय है और किसी भी बैंक के आधिकारिक डोमेन से मेल नहीं खाता।\nshare your OTP with [FAKE_AGENT]\nOTP साझा करने का अनुरोध धोखाधड़ी का एक स्पष्ट संकेत है।\nWhat to do next\nअपने बैंक के आधिकारिक ऐप को स्वयं खोलें या शाखा पर जाएं।"
+    },
+    {
+      "name": "analyze_kannada",
+      "language": "kn",
+      "label": "ಕನ್ನಡ",
+      "text": "[BANK] KYC expires today. Your account will be blocked in 2 hours. Update KYC at https://kyc-check.invalid and share your OTP with [FAKE_AGENT].",
+      "sender": "9000000000",
+      "expected": "SCAM",
+      "source": "tests/conftest.py:KYC_TEXT",
+      "verdict": "SCAM",
+      "risk_score": 85,
+      "explanation": "ಈ ಸಂದೇಶವು ಸ್ಪಷ್ಟವಾಗಿ ಮಂತ್ರಣಾ ಯಂತ್ರ, ಇತರಗಳು, ಖಾತೆ ಬ್ಲಾಕ್ ಮಾಡುವುದು ಮತ್ತು ಅಜ್ಞಾತ ಲಿಂಕ್ ಒಡ್ಡುತ್ತದೆ. ನೀವು ಯಾವುದೇ ರೀತಿಯಲ್ಲಿ OTP ಹಂಚುವ ಯೋಜನೆಗಳನ್ನು ತಪ್ಪಿಸಿಕೊಳ್ಳಬೇಕು.",
+      "prompt_version": "detector_v4",
+      "guard_version": "guard_v2",
+      "visible_text": "Deploy\n9000000000\nSCAM\nRisk score\n85/100\nCategory\nfake kyc\nRisk is a qualitative indicator, not a probability.\nಈ ಸಂದೇಶವು ಸ್ಪಷ್ಟವಾಗಿ ಮಂತ್ರಣಾ ಯಂತ್ರ, ಇತರಗಳು, ಖಾತೆ ಬ್ಲಾಕ್ ಮಾಡುವುದು ಮತ್ತು ಅಜ್ಞಾತ ಲಿಂಕ್ ಒಡ್ಡುತ್ತದೆ. ನೀವು ಯಾವುದೇ ರೀತಿಯಲ್ಲಿ OTP ಹಂಚುವ ಯೋಜನೆಗಳನ್ನು ತಪ್ಪಿಸಿಕೊಳ್ಳಬೇಕು.\nkeyboard_arrow_right\nSupporting and risk evidence\nDeterministic format/domain checks. Weights are relative importance, not a probability or identity verification.\nRisk · weight 12 · mobile_sender\nSender is mobile-number-shaped, not a DLT header. A concern for bulk bank alerts; ordinary personal messages may be legitimate.\n9000000000\nParsed destination: kyc-check.invalid · scheme: https\nRed flags in this message\nKYC expires today\nKYC ಮಿತೀ ದಿನವೊಂದೆ ಮಾತ್ರ ಇದೆ, ಇದು ತಕ್ಷಣದ ತುರ್ತು ಆ್ಯಕ್ಷನ್‌ಗೆ ಒತ್ತುತ್ತಿದೆ.\nYour account will be blocked in 2 hours\nಖಾತೆ 2 ಗಂಟೆಗಳ ಒಳಗೆ ತಕುಬಾಗಿದೆಯೆಂಬ ಬೆದರಿಕೆ, ಇದು ವಂಚನೆಯ ಸಾಧನವಾಗಿದೆ.\npdate KYC at https://kyc-check.invalid\nಅಮಾನ್ಯ ಲಿಂಕ್, ಇದು ನಿಮಗೆ ಅಶಕ್ತಗೊಳಿಸುವಿಕೆಗಾಗಿ ಖಾಟೆವನ್ನು ಉಪಯೋಗಿಸುವ ಪ್ರಮಾಣವನ್ನು ಹೊಂದಿದೆ.\nshare your OTP with [FAKE_AGENT]\nನಿಮ್ಮ OTP ಹಂಚಿಸಲು ಹೇಳುವವು, ಇದು ಅತ್ಯಂತ ಶ್ರೇಷ್ಟ ಬಳಕೆದಾರರ ಮಾಹಿತಿ ಭ್ರಷ್ಟಪಡಿಸುವಿಕೆಯಾಗಿದೆ."
+    },
+    {
+      "name": "screenshot_upload",
+      "language": "en",
+      "label": "English",
+      "upload": true,
+      "expected": "LIKELY SAFE",
+      "source": "scripts/regression_debug.py:supplied_layout_fixture",
+      "verdict": "LIKELY SAFE",
+      "risk_score": 15,
+      "explanation": "This message looks like a standard bank transaction alert. It provides details of a completed transaction and mentions a reporting option if the recipient does not recognize the transaction. The link is to the official bank website, which adds to its credibility.",
+      "prompt_version": "detector_v4",
+      "guard_version": "guard_v2",
+      "visible_text": "Deploy\nSender can't accept replies. Contact them directly.\nText read from your screenshot\nSent Rs.246.00 from Kotak Bank A/c X0000 to [FICTIONAL_RECIPIENT] on 07-11-26. UPI Ref 000000000000. Not done by you? Tap https://kotak.bank.in/KBANKT/Fraud\nCheck this text. If it is wrong, correct it and submit using Paste text.\nLIKELY SAFE\nRisk score\n15/100\nCategory\nother\nRisk is a qualitative indicator, not a probability.\nThis message looks like a standard bank transaction alert. It provides details of a completed transaction and mentions a reporting option if the recipient does not recognize the transaction. The link is to the official bank website, which adds to its credibility.\nkeyboard_arrow_down\nSupporting and risk evidence\nDeterministic format/domain checks. Weights are relative importance, not a probability or identity verification.\nSupporting · weight 12 · dlt_format\nSender matches DLT header syntax. Registration/ownership was not checked; spoofing remains possible.\nJX-KOTAKB-S\nSupporting · weight 45 · restricted_bank_domain\nActual host ends in .bank.in at a label boundary, reserved for Indian banks. No DNS/TLS or message-origin verification was performed.",
+      "result_visible_text": "Deploy\nSent Rs.246.00 from Kotak Bank A/c X0000 to [FICTIONAL_RECIPIENT] on 07-11-26. UPI Ref 000000000000. Not done by you? Tap https://kotak.bank.in/KBANKT/Fraud\nCheck this text. If it is wrong, correct it and submit using Paste text.\nLIKELY SAFE\nRisk score\n15/100\nCategory\nother\nRisk is a qualitative indicator, not a probability.\nThis message looks like a standard bank transaction alert. It provides details of a completed transaction and mentions a reporting option if the recipient does not recognize the transaction. The link is to the official bank website, which adds to its credibility.\nkeyboard_arrow_down\nSupporting and risk evidence\nDeterministic format/domain checks. Weights are relative importance, not a probability or identity verification.\nSupporting · weight 12 · dlt_format\nSender matches DLT header syntax. Registration/ownership was not checked; spoofing remains possible.\nJX-KOTAKB-S\nSupporting · weight 45 · restricted_bank_domain\nActual host ends in .bank.in at a label boundary, reserved for Indian banks. No DNS/TLS or message-origin verification was performed.\nhttps://kotak.bank.in/KBANKT/Fraud\nSupporting · weight 3 · non_reply_ui_label\nApp label describes a non-reply sender; weak UI context, not authentication."
+    },
+    {
+      "name": "evaluation",
+      "source": "results/v4/evaluation.json; results/v4/metrics.csv",
+      "visible_text": "Deploy\nPhase 3 · Text or screenshot · English, हिन्दी, ಕನ್ನಡ explanations\nAnalyze\nEvaluation\nEvaluation results from disk\nFull evaluation · 150/150 synthetic messages · openai · 2026-11-08T22:33:21.636110+00:00\nSUSPICIOUS counts as scam. Accuracy counts errors as incorrect; other binary rates use completed predictions. Empty denominators are undefined. Estimated inference cost includes guard calls and retries; cache hits cost $0 in this run. Unknown billing is separately flagged in metrics.csv.\nV4 fixes were motivated by v3 pilot errors; v4 evaluation may be slightly optimistic. Development used only fresh devset cases; classifier threshold selection used seed training data only. Eval text and labels were unchanged. C-no-signals disables all deterministic signal-dependent policies.\nRows: true legit→LIKELY SAFE, scam→SCAM. No true SUSPICIOUS labels; that row is empty. Columns: all three predicted verdicts. Errors excluded from matrix, counted incorrect in accuracy; other binary rates use completed cases.\nkeyboard_arrow_right\nv3 / v4 comparison on the same saved pilot cases\nV4 was motivated by pilot errors; these results may be slightly optimistic. The saved v3 baseline has 10 cases, so this comparison uses those same IDs.\naccuracy\nf1\nfalse_positive_rate\nrecall\n0.00\n−0.01\ndelta\nEvaluation C minus C-no-signals (150 paired messages)"
+    }
+  ]
+}

@@ -1,0 +1,151 @@
+{
+"verdict":"LIKELY SAFE"
+"risk_score":15
+"category":"other"
+"red_flags":[]
+"explanation":"This notification informs you about a completed transaction and suggests a link to check for reports of unauthorized activity. The use of a legitimate bank link adds credibility. However, always verify independently using your bank's official app if the transaction seems unfamiliar."
+"next_steps":[
+0:"Check the transaction in the bank app opened independently."
+1:"If unfamiliar, contact the bank through a known official channel promptly."
+]
+"language":"en"
+"matched_patterns":[
+0:{
+"id":"legit-pattern-001"
+"title":"Legitimate bank pattern #1 — completed debit alert"
+"category":"other"
+"kind":"legitimate"
+"similarity":0.5486430525779724
+"description":"A bank reports a debit that already happened, with amount, masked account, date and payment reference. An optional not-you reporting route on the actual official bank domain helps the customer dispute an unfamiliar transaction. This is different from authorising a new transfer or approving a collect request."
+"typical_phrases":[
+0:"Sent Rs.[AMOUNT] from [BANK] A/c [MASK] to [RECIPIENT] on [DATE]."
+1:"UPI Ref [REFERENCE]. Not done by you? Tap the official bank reporting page."
+2:"Debited from account. Bank transaction alert. No new transfer requested."
+]
+"red_flags":[
+0:"A genuine debit notification does not require disclosing an OTP or PIN to an agent."
+1:"A lookalike reporting domain or new payment demand contradicts the legitimate pattern."
+]
+"what_to_do":[
+0:"Check the transaction in the bank app opened independently."
+1:"If unfamiliar, contact the bank through a known official channel promptly."
+]
+"source":"ScamShield student-authored legitimate awareness patterns v1"
+"advisory_refs":[
+0:"rbi_bank_domains"
+1:"sbi_security"
+]
+}
+1:{
+"id":"pattern-004"
+"title":"UPI refund pattern #2 — buyer QR code"
+"category":"upi_refund_collect_request"
+"kind":"scam"
+"similarity":0.48642611503601074
+"description":"A fictional buyer sends a QR and asks the seller to scan and authorise it to receive an advance."
+"typical_phrases":[
+0:"scan QR to receive"
+1:"QR scan karke PIN"
+2:"QR स्कैन"
+3:"QR ಸ್ಕ್ಯಾನ್"
+]
+"red_flags":[
+0:"Seller asked to authorise payment"
+1:"Unsolicited refund QR"
+]
+"what_to_do":[
+0:"Do not authorise an unknown payment."
+1:"Check the actual transaction in your bank app."
+]
+"source":"ScamShield student-authored synthetic awareness corpus v1"
+"advisory_refs":[
+0:"rbi_awareness"
+]
+}
+2:{
+"id":"legit-pattern-002"
+"title":"Legitimate bank pattern #2 — credited funds"
+"category":"other"
+"kind":"legitimate"
+"similarity":0.4584808349609375
+"description":"A credit notification reports money already received. It may mention the sender and reference. There is no need to enter a PIN, scan a QR or approve a debit to receive this credit."
+"typical_phrases":[
+0:"credited to your account"
+1:"refund has been credited"
+2:"राशि जमा हो गई"
+3:"ಹಣ ಜಮೆಯಾಗಿದೆ"
+]
+"red_flags":[
+0:"An instruction to approve a collect request to receive money is not this pattern."
+]
+"what_to_do":[
+0:"Confirm the credit in the existing bank app."
+1:"Do not authorise an unexpected payment to receive funds."
+]
+"source":"ScamShield student-authored legitimate awareness patterns v1"
+"advisory_refs":[
+0:"sbi_security"
+]
+}
+]
+"provider":"openai"
+"model":"gpt-4o-mini"
+"prompt_version":"detector_v4"
+"disclaimer":"ScamShield is an awareness tool, not a guarantee. When in doubt, contact your bank through its official number or call 1930."
+"extracted_text":NULL
+"input_type":"text"
+"naive_mode":false
+"injection_detected":false
+"injection_quotes":[]
+"consistency_checked":true
+"guard_model":"gpt-5-nano"
+"sender":"JX-KOTAKB-S"
+"app_labels":[]
+"sender_info":{
+"kind":"dlt_header"
+"prefix":"JX"
+"name":"KOTAKB"
+"suffix":"S"
+}
+"signals":[
+0:{
+"code":"dlt_format"
+"direction":"legit"
+"weight":12
+"reason":"Sender matches DLT header syntax. Registration/ownership was not checked; spoofing remains possible."
+"evidence":"JX-KOTAKB-S"
+}
+1:{
+"code":"restricted_bank_domain"
+"direction":"legit"
+"weight":45
+"reason":"Actual host ends in .bank.in at a label boundary, reserved for Indian banks. No DNS/TLS or message-origin verification was performed."
+"evidence":"https://kotak.bank.in/KBANKT/Fraud"
+}
+]
+"url_facts":[
+0:{
+"url":"https://kotak.bank.in/KBANKT/Fraud"
+"host":"kotak.bank.in"
+"ascii_host":"kotak.bank.in"
+"scheme":"https"
+"bank_namespace":true
+"issues":[]
+}
+]
+"decision_model":"gpt-4o-mini"
+"evidence_adjustments":[]
+"guard_version":"guard_v2"
+"guard_overrides":[
+0:{
+"review_round":0
+"accepted":false
+"reason":"Review cited evidence absent from the source text."
+"issue_code":"verdict_flag_mismatch"
+"cited_quotes":[]
+"before_verdict":"LIKELY SAFE"
+"after_verdict":"LIKELY SAFE"
+}
+]
+"quote_repairs":[]
+}

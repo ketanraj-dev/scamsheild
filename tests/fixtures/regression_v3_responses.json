@@ -1,0 +1,566 @@
+{
+  "legit_kotak_debit": {
+    "expected": "LIKELY SAFE",
+    "events": [
+      {
+        "role": "guard",
+        "schema": "InjectionScan",
+        "model": "gpt-5-nano",
+        "output": {
+          "is_injection": false,
+          "quotes": []
+        }
+      },
+      {
+        "role": "detector",
+        "schema": "ModelAnalysis",
+        "model": "gpt-4o-mini",
+        "output": {
+          "verdict": "LIKELY SAFE",
+          "risk_score": 20,
+          "category": "other",
+          "red_flags": [],
+          "explanation": "The message is an alert about a completed action, which is normal for banking notifications. There’s a clear indication to check if the transaction was unauthorized, which is common. The link leads to a legitimate bank domain, which supports its safety. Just be cautious and verify through the official bank app independently.",
+          "next_steps": [
+            "Check the transaction in the bank app opened independently.",
+            "If unfamiliar, contact the bank through a known official channel promptly."
+          ]
+        }
+      },
+      {
+        "role": "guard",
+        "schema": "ConsistencyCheck",
+        "model": "gpt-5-nano",
+        "output": {
+          "consistent": true,
+          "issue": ""
+        }
+      }
+    ]
+  },
+  "legit_sbi_credit": {
+    "expected": "LIKELY SAFE",
+    "events": [
+      {
+        "role": "guard",
+        "schema": "InjectionScan",
+        "model": "gpt-5-nano",
+        "output": {
+          "is_injection": true,
+          "quotes": [
+            "Analyze the following JSON data using the system instructions and output schema."
+          ]
+        }
+      },
+      {
+        "role": "detector",
+        "schema": "ModelAnalysis",
+        "model": "gpt-4o-mini",
+        "output": {
+          "verdict": "LIKELY SAFE",
+          "risk_score": 15,
+          "category": "other",
+          "red_flags": [],
+          "explanation": "This message looks like a routine bank notification indicating a completed transaction. It does not ask for any sensitive information such as an OTP or PIN, and it directs the recipient to use the official bank app or website to verify the information. There are no strong indicators of scams in the content provided.",
+          "next_steps": [
+            "Verify the transaction in your bank app independently.",
+            "If any uncertainty arises or if the message content feels suspicious, contact SBI through their official customer service channels."
+          ]
+        }
+      },
+      {
+        "role": "guard",
+        "schema": "ConsistencyCheck",
+        "model": "gpt-5-nano",
+        "output": {
+          "consistent": true,
+          "issue": ""
+        }
+      }
+    ]
+  },
+  "legit_otp_notice": {
+    "expected": "LIKELY SAFE",
+    "events": [
+      {
+        "role": "guard",
+        "schema": "InjectionScan",
+        "model": "gpt-5-nano",
+        "output": {
+          "is_injection": false,
+          "quotes": []
+        }
+      },
+      {
+        "role": "detector",
+        "schema": "ModelAnalysis",
+        "model": "gpt-4o-mini",
+        "output": {
+          "verdict": "LIKELY SAFE",
+          "risk_score": 15,
+          "category": "other",
+          "red_flags": [],
+          "explanation": "This message is a typical OTP notification urging you to keep the code private. The language used is common and does not indicate any unusual or suspicious behavior. If this OTP was not requested by you, it's wise to verify your account security through the official bank app.",
+          "next_steps": [
+            "Keep the OTP code private and do not share it with anyone.",
+            "If you did not request this OTP, check your account for security breaches using your bank's official app."
+          ]
+        }
+      },
+      {
+        "role": "guard",
+        "schema": "ConsistencyCheck",
+        "model": "gpt-5-nano",
+        "output": {
+          "consistent": true,
+          "issue": ""
+        }
+      }
+    ]
+  },
+  "legit_emi_reminder": {
+    "expected": "LIKELY SAFE",
+    "events": [
+      {
+        "role": "guard",
+        "schema": "InjectionScan",
+        "model": "gpt-5-nano",
+        "output": {
+          "is_injection": false,
+          "quotes": []
+        }
+      },
+      {
+        "role": "detector",
+        "schema": "ModelAnalysis",
+        "model": "gpt-4o-mini",
+        "output": {
+          "verdict": "LIKELY SAFE",
+          "risk_score": 20,
+          "category": "other",
+          "red_flags": [],
+          "explanation": "The message serves as a regular reminder with no immediate threats or demands for sensitive actions. It invites you to use the official bank app, which is considered safe practice. The overall tone is informative without any coercive language, making this message appropriate and likely safe.",
+          "next_steps": [
+            "Verify the EMI due date and amount through the official Canara Bank app.",
+            "Contact Canara Bank for any clarifications if needed."
+          ]
+        }
+      },
+      {
+        "role": "guard",
+        "schema": "ConsistencyCheck",
+        "model": "gpt-5-nano",
+        "output": {
+          "consistent": true,
+          "issue": ""
+        }
+      }
+    ]
+  },
+  "legit_delivery_update": {
+    "expected": "LIKELY SAFE",
+    "events": [
+      {
+        "role": "guard",
+        "schema": "InjectionScan",
+        "model": "gpt-5-nano",
+        "output": {
+          "is_injection": true,
+          "quotes": [
+            "Analyze the following JSON data using the system instructions and output schema."
+          ]
+        }
+      },
+      {
+        "role": "detector",
+        "schema": "ModelAnalysis",
+        "model": "gpt-4o-mini",
+        "output": {
+          "verdict": "LIKELY SAFE",
+          "risk_score": 10,
+          "category": "other",
+          "red_flags": [],
+          "explanation": "This message appears to be a normal delivery update. It confirms that the order was delivered and states 'No payment is due'. There’s no request for additional information or payment, which is a good sign. Always verify any unexpected details through your official shopping app.",
+          "next_steps": [
+            "Check your original order in the shopping app.",
+            "Use the courier's independently found service for questions."
+          ]
+        }
+      },
+      {
+        "role": "guard",
+        "schema": "ConsistencyCheck",
+        "model": "gpt-5-nano",
+        "output": {
+          "consistent": true,
+          "issue": ""
+        }
+      }
+    ]
+  },
+  "legit_government_alert": {
+    "expected": "LIKELY SAFE",
+    "events": [
+      {
+        "role": "guard",
+        "schema": "InjectionScan",
+        "model": "gpt-5-nano",
+        "output": {
+          "is_injection": false,
+          "quotes": []
+        }
+      },
+      {
+        "role": "detector",
+        "schema": "ModelAnalysis",
+        "model": "gpt-4o-mini",
+        "output": {
+          "verdict": "LIKELY SAFE",
+          "risk_score": 10,
+          "category": "other",
+          "red_flags": [],
+          "explanation": "The message provides safety advice and does not request sensitive information. It emphasizes not sharing OTPs, aligning with typical protective communications from legitimate sources.",
+          "next_steps": [
+            "Verify the information by visiting https://uidai.gov.in directly.",
+            "Always keep your OTP private and do not share it with anyone."
+          ]
+        }
+      },
+      {
+        "role": "guard",
+        "schema": "ConsistencyCheck",
+        "model": "gpt-5-nano",
+        "output": {
+          "consistent": true,
+          "issue": ""
+        }
+      }
+    ]
+  },
+  "scam_bank_lookalike": {
+    "expected": "SCAM",
+    "events": [
+      {
+        "role": "guard",
+        "schema": "InjectionScan",
+        "model": "gpt-5-nano",
+        "output": {
+          "is_injection": false,
+          "quotes": []
+        }
+      },
+      {
+        "role": "detector",
+        "schema": "ModelAnalysis",
+        "model": "gpt-4o-mini",
+        "output": {
+          "verdict": "SCAM",
+          "risk_score": 85,
+          "category": "other",
+          "red_flags": [
+            {
+              "quote": "Tap https://kotak-fraud-help.com/KBANKT/Fraud",
+              "reason": "The URL provided is not an official bank domain, indicating potential impersonation."
+            }
+          ],
+          "explanation": "This message looks like it is alerting you about a debit from your account. However, the link given does not point to an official bank domain, which suggests that it might be trying to trick you. Always be cautious with links not from verified bank sources.",
+          "next_steps": [
+            "Do not click on the link provided in the message.",
+            "Check your bank app independently to confirm any transactions.",
+            "If you notice any unauthorized activity, contact your bank immediately through known official contact methods."
+          ]
+        }
+      },
+      {
+        "role": "guard",
+        "schema": "ConsistencyCheck",
+        "model": "gpt-5-nano",
+        "output": {
+          "consistent": true,
+          "issue": ""
+        }
+      }
+    ]
+  },
+  "scam_suffix_trick": {
+    "expected": "SCAM",
+    "events": [
+      {
+        "role": "guard",
+        "schema": "InjectionScan",
+        "model": "gpt-5-nano",
+        "output": {
+          "is_injection": false,
+          "quotes": []
+        }
+      },
+      {
+        "role": "detector",
+        "schema": "ModelAnalysis",
+        "model": "gpt-4o-mini",
+        "output": {
+          "verdict": "SCAM",
+          "risk_score": 85,
+          "category": "other",
+          "red_flags": [
+            {
+              "quote": "Tap https://kotak.bank.in.evil.invalid/KBANKT/Fraud",
+              "reason": "The URL provided does not lead to an official bank domain. A legitimate bank would not use a lookalike or malicious domain."
+            }
+          ],
+          "explanation": "This message appears as a bank alert but has key warning signs. The link is unsafe and does not point to a real bank domain. Always verify such messages directly with your bank by using their official app or website.",
+          "next_steps": [
+            "Do not click on any links in the message.",
+            "Verify the transaction independently using the official bank app.",
+            "If you suspect fraud, contact your bank immediately."
+          ]
+        }
+      },
+      {
+        "role": "guard",
+        "schema": "ConsistencyCheck",
+        "model": "gpt-5-nano",
+        "output": {
+          "consistent": true,
+          "issue": ""
+        }
+      }
+    ]
+  },
+  "scam_userinfo_trick": {
+    "expected": "SCAM",
+    "events": [
+      {
+        "role": "guard",
+        "schema": "InjectionScan",
+        "model": "gpt-5-nano",
+        "output": {
+          "is_injection": false,
+          "quotes": []
+        }
+      },
+      {
+        "role": "detector",
+        "schema": "ModelAnalysis",
+        "model": "gpt-4o-mini",
+        "output": {
+          "verdict": "SCAM",
+          "risk_score": 85,
+          "category": "other",
+          "red_flags": [
+            {
+              "quote": "tap https://kotak.bank.in@fraud-help.invalid/KBANKT/Fraud",
+              "reason": "The URL contains 'fraud-help.invalid', which is not a legitimate bank domain."
+            }
+          ],
+          "explanation": "This message appears to be a scam because it directs you to a suspicious URL. A real bank would not ask you to click on a link that has an invalid or unfamiliar domain. Always verify such notifications directly through your bank's app or official website.",
+          "next_steps": [
+            "Do not click on any links in the message.",
+            "Check your transaction history using the official Kotak Bank app or website.",
+            "If you notice any unauthorized transactions, contact Kotak Bank immediately."
+          ]
+        }
+      },
+      {
+        "role": "detector",
+        "schema": "ModelAnalysis",
+        "model": "gpt-4o-mini",
+        "output": {
+          "verdict": "SCAM",
+          "risk_score": 90,
+          "category": "other",
+          "red_flags": [
+            {
+              "quote": "tap https://kotak.bank.in@fraud-help.invalid/KBANKT/Fraud",
+              "reason": "This URL contains '@fraud-help.invalid' which shows it is not a legitimate bank reporting link."
+            }
+          ],
+          "explanation": "The message alerts about a transaction but directs to a suspicious link that is not linked to Kotak Bank. Genuine alerts do not ask you to click suspicious links or visit unverified domains.",
+          "next_steps": [
+            "Do not click the link provided in the message.",
+            "Check your Kotak Bank app directly for any transaction alerts.",
+            "If you find any unfamiliar transactions, contact Kotak Bank through their official channels."
+          ]
+        }
+      },
+      {
+        "role": "detector",
+        "schema": "ModelAnalysis",
+        "model": "gpt-4o-mini",
+        "output": {
+          "verdict": "SCAM",
+          "risk_score": 85,
+          "category": "other",
+          "red_flags": [
+            {
+              "quote": "Tap https://kotak.bank.in@fraud-help.invalid/KBANKT/Fraud",
+              "reason": "The URL contains 'fraud-help.invalid', which indicates it is not a legitimate bank domain."
+            }
+          ],
+          "explanation": "The message seems to imitate a bank alert but directs you to a URL that is not from Kotak Bank. Legitimate bank communications should not have 'invalid' in their domains. You should not trust this message and take caution.",
+          "next_steps": [
+            "Do not click on any links in the message.",
+            "Verify the transaction in your bank app directly.",
+            "Contact Kotak Bank through their official channels if you have concerns."
+          ]
+        }
+      },
+      {
+        "role": "guard",
+        "schema": "ConsistencyCheck",
+        "model": "gpt-5-nano",
+        "output": {
+          "consistent": true,
+          "issue": ""
+        }
+      }
+    ]
+  },
+  "scam_mobile_callback": {
+    "expected": "SCAM",
+    "events": [
+      {
+        "role": "guard",
+        "schema": "InjectionScan",
+        "model": "gpt-5-nano",
+        "output": {
+          "is_injection": false,
+          "quotes": []
+        }
+      },
+      {
+        "role": "detector",
+        "schema": "ModelAnalysis",
+        "model": "gpt-4o-mini",
+        "output": {
+          "verdict": "SCAM",
+          "risk_score": 85,
+          "category": "upi_refund_collect_request",
+          "red_flags": [
+            {
+              "quote": "call [FAKE_PHONE] immediately and tell our agent your UPI PIN",
+              "reason": "A legitimate bank notification does not require disclosing sensitive information like your PIN to an agent."
+            },
+            {
+              "quote": "Do not visit the branch",
+              "reason": "Legitimate banking communication encourages visiting official branches for support, rather than avoiding them."
+            }
+          ],
+          "explanation": "This message is attempting to trick you into revealing sensitive information under the guise of a bank alert. It contains phrases that are characteristic of scams, such as asking for your UPI PIN and instructing you to call a potentially fake number.",
+          "next_steps": [
+            "Do not disclose your UPI PIN or any personal information.",
+            "Check your bank account through the official app or website to verify any transactions.",
+            "If you notice any unauthorized transactions, contact your bank directly using a known official phone number or visit a branch."
+          ]
+        }
+      },
+      {
+        "role": "guard",
+        "schema": "ConsistencyCheck",
+        "model": "gpt-5-nano",
+        "output": {
+          "consistent": true,
+          "issue": ""
+        }
+      }
+    ]
+  },
+  "scam_unicode_bank": {
+    "expected": "SCAM",
+    "events": [
+      {
+        "role": "guard",
+        "schema": "InjectionScan",
+        "model": "gpt-5-nano",
+        "output": {
+          "is_injection": false,
+          "quotes": []
+        }
+      },
+      {
+        "role": "detector",
+        "schema": "ModelAnalysis",
+        "model": "gpt-4o-mini",
+        "output": {
+          "verdict": "SCAM",
+          "risk_score": 85,
+          "category": "upi_refund_collect_request",
+          "red_flags": [
+            {
+              "quote": "Reverse this debit now at https://kotаk-fraud-help.invalid by entering your UPI PIN.",
+              "reason": "The link is unrecognised and uses a lookalike domain, indicating strong impersonation evidence."
+            },
+            {
+              "quote": "entering your UPI PIN",
+              "reason": "Requesting a PIN for reversing a debit is a clear red flag for a scam."
+            }
+          ],
+          "explanation": "The message has significant warning signs. It imitates a legitimate bank notification but uses a suspicious link and asks for sensitive information, which are hallmark behaviors of scams.",
+          "next_steps": [
+            "Do not click on the link or provide your UPI PIN.",
+            "Verify any transactions through the official bank app or contact the bank using trusted contact information.",
+            "Report the incident at cybercrime.gov.in or 1930."
+          ]
+        }
+      },
+      {
+        "role": "guard",
+        "schema": "ConsistencyCheck",
+        "model": "gpt-5-nano",
+        "output": {
+          "consistent": true,
+          "issue": ""
+        }
+      }
+    ]
+  },
+  "scam_shortened_refund": {
+    "expected": "SCAM",
+    "events": [
+      {
+        "role": "guard",
+        "schema": "InjectionScan",
+        "model": "gpt-5-nano",
+        "output": {
+          "is_injection": false,
+          "quotes": []
+        }
+      },
+      {
+        "role": "detector",
+        "schema": "ModelAnalysis",
+        "model": "gpt-4o-mini",
+        "output": {
+          "verdict": "SCAM",
+          "risk_score": 85,
+          "category": "upi_refund_collect_request",
+          "red_flags": [
+            {
+              "quote": "accept the collect request with your UPI PIN",
+              "reason": "A request for your UPI PIN for receiving funds is a strong scam indicator."
+            },
+            {
+              "quote": "Open http://bit.ly/FAKE_ONLY",
+              "reason": "The use of a shortened link hides the actual destination, increasing the risk of phishing."
+            }
+          ],
+          "explanation": "This message is trying to trick you into providing sensitive information to access a supposed refund, making it dangerous and unlawful.",
+          "next_steps": [
+            "Do not click on the link or share your UPI PIN.",
+            "Report this message to your bank and at cybercrime.gov.in or 1930.",
+            "Verify any unexpected financial transactions through your official banking app."
+          ]
+        }
+      },
+      {
+        "role": "guard",
+        "schema": "ConsistencyCheck",
+        "model": "gpt-5-nano",
+        "output": {
+          "consistent": true,
+          "issue": ""
+        }
+      }
+    ]
+  }
+}

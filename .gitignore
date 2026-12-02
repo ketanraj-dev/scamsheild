@@ -1,0 +1,16 @@
+.env
+.venv/
+.cache/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.ruff_cache/
+*.egg-info/
+data/chroma/
+results/*
+!results/.gitkeep
+.DS_Store
+models/
+presentation/.node_tools/
+presentation/.mpl-cache/
+presentation/qa/
